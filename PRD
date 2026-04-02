@@ -1,0 +1,404 @@
+🧠 AI Pet Ball PRD v1.0 (Cursor-Ready, English Version)
+1. Product Overview
+
+Product Name
+AI Pet Ball (Soul Companion Device)
+
+1.1 Product Definition
+
+A portable AI companion device in the form of a spherical object with:
+
+Full-surface display (except bottom)
+
+Real-time voice AI interaction
+
+Personalized "Eye Identity"
+
+Emotion-driven companionship experience
+
+1.2 Core Experience
+
+A living AI presence that communicates through eyes and voice.
+
+2. Core Value
+
+Emotional companionship
+
+Real-time AI response
+
+Personalized identity (Persona + Eye)
+
+Strong visual memorability (Symbolic Eyes)
+
+3. Target Users
+
+Age: 20–40
+
+Emotionally stressed / lonely users
+
+Interested in AI and digital companions
+
+Enjoy aesthetic / healing products
+
+4. User Flow (MVP)
+Step 1: Device Activation
+
+Action
+
+Press bottom button (AirPods-like)
+
+Device State
+
+Screen: black / dim glow (no eyes yet)
+
+Enter Bluetooth pairing mode
+
+Step 2: App Pairing
+
+Mobile app shows:
+
+AI Pet Setup
+
+Pairing Complete
+
+Start Personality Test
+
+Step 3: Personality Test
+
+Example question:
+
+Why do you want a pet?
+
+Companion
+
+Soulmate
+
+Fun
+
+Like yourself
+
+Step 4: Eye Identity Generation (Core Differentiator)
+4.1 Design Philosophy
+
+Eyes are not UI.
+
+Eyes = Character Soul + Emotional Interface
+
+4.2 Eye System Structure
+
+Two main categories:
+
+A. Soulful Eyes
+
+Characteristics:
+
+Large pupils
+
+Soft lighting
+
+Gentle animation
+
+Emotional warmth
+
+Use cases:
+
+Comfort
+
+Daily companionship
+
+Emotional support
+
+B. Symbolic Eyes
+
+Characteristics:
+
+Star ✦
+
+Line |
+
+X eyes
+
+Flame
+
+Geometric shapes
+
+Use cases:
+
+Personal identity
+
+Fashion / style
+
+Strong emotional signals
+
+4.3 Hybrid Generation Logic
+
+Each user gets a unique combination:
+
+{
+  "eye_type": "hybrid",
+  "base": "soulful",
+  "overlay": "symbolic",
+  "color": "generated",
+  "motion_style": "gentle | playful | glitch"
+}
+4.4 Eye Library (Prototype Scope)
+
+Start with 20–30 base styles:
+
+soft_anime
+
+dust_spirit
+
+star_symbol
+
+line_tech
+
+emoji_extreme
+
+4.5 Emotion → Eye Mapping
+Emotion	Eye Behavior
+caring	soft glow large eyes
+playful	star sparkle
+naughty	squint + side glance
+sad	highlight drop
+shocked	enlarged pupil
+excited	bouncing star eyes
+thinking	vertical line eyes
+5. Voice AI Interaction (Core)
+5.1 Pipeline
+User speech
+→ STT
+→ LLM
+→ Emotion classification
+→ Text response
+→ TTS
+→ Audio playback
+→ Eye animation sync
+5.2 Key Interaction Example
+🎤 User
+
+"Will you secretly watch me when I do something bad?"
+
+🤖 AI Pet Response
+
+"I try not to peek... but I do care about what you're doing."
+
+Tone:
+
+playful
+
+warm
+
+slightly teasing
+
+👀 Eye Animation
+{
+  "emotion": "playful_naughty",
+  "animation": [
+    "squint",
+    "side_glance",
+    "blink",
+    "smile_curve"
+  ],
+  "duration": 1.2
+}
+6. Hardware Specification (Prototype)
+Required Components
+🎤 Microphone
+
+MEMS mic x2
+
+🔊 Speaker
+
+1W mini speaker
+
+🧠 Processing Unit
+
+ESP32 (MVP)
+or
+
+Raspberry Pi Zero 2W
+
+📡 Connectivity
+
+Bluetooth (pairing)
+
+WiFi (AI communication)
+
+🖥 Display
+
+Circular LCD / OLED
+
+1.5"–2"
+
+360x360 px
+
+🔋 Battery
+
+Li-ion
+
+USB-C charging
+
+🔘 Button
+
+Bottom button (power / pairing)
+
+Optional (Future)
+
+IMU (motion interaction)
+
+Ambient light sensor
+
+Temperature sensor
+
+Camera (emotion recognition)
+
+7. Software Architecture
+Device
+ ├─ mic input
+ ├─ speaker output
+ ├─ display renderer
+ └─ wifi
+        ↓
+Voice AI Server
+ ├─ STT
+ ├─ LLM
+ ├─ Emotion Engine
+ └─ TTS
+        ↓
+Mobile App
+ ├─ Persona Test
+ ├─ Eye Generator
+ └─ Device Binding
+8. API Specification
+POST /voice
+{
+  "audio": "file"
+}
+
+Response:
+
+{
+  "text": "...",
+  "emotion": "playful_naughty",
+  "reply": "...",
+  "audio_url": "..."
+}
+POST /persona
+{
+  "answers": []
+}
+
+Response:
+
+{
+  "persona": "gentle_playful",
+  "eye_config": {}
+}
+9. Cursor Task Breakdown
+9.1 device-client
+
+Responsibilities:
+
+Audio recording
+
+Audio playback
+
+Eye rendering (Canvas / WebGL)
+
+9.2 voice-ai-server
+
+Suggested Cursor prompt:
+
+Build a real-time voice AI system:
+- audio input
+- return text + emotion + response audio
+- use OpenAI APIs
+- latency < 1.5s
+9.3 eye-render-engine (Critical)
+
+No Rive required.
+
+Use:
+
+Three.js (sphere rendering)
+
+Canvas / WebGL (eyes)
+
+Shader (glow effects)
+
+Features:
+
+render eyes
+
+animate eyes
+
+sync with emotion
+
+9.4 mobile-web-app
+
+onboarding
+
+personality test
+
+eye preview
+
+10. Eye Animation System (Prototype)
+Recommended Tech
+
+Three.js
+
+React + Canvas
+
+Framer Motion (optional)
+
+Animation Modules
+
+blink
+
+pupil movement
+
+scale
+
+glow
+
+symbol transition
+
+11. UX Critical Points
+Must Have
+
+response time < 1.5s
+
+human-like tone
+
+synchronized expression
+
+Avoid
+
+robotic responses
+
+delay
+
+static UI
+
+12. Prototype Scope
+Build Now
+
+✅ Voice AI
+
+✅ 3–5 eye animation styles
+
+✅ Simple persona test
+
+Not Required Yet
+
+❌ NFT system
+
+❌ social features
+
+❌ advanced memory
+
+🔥 Final Product Positioning
+
+This is not a digital pet.
+This is a presence-based AI companion.

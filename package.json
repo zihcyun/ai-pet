@@ -1,0 +1,15 @@
+{
+  "name": "ai-pet-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "scripts": {
+    "dev": "pnpm dev:pet",
+    "dev:pet": "pnpm --filter pet-web dev",
+    "dev:setup": "pnpm --filter setup-app dev",
+    "build": "pnpm --filter pet-web build && pnpm --filter setup-app build",
+    "typecheck": "pnpm --filter @ai-pet/shared typecheck && pnpm --filter pet-web typecheck && pnpm --filter setup-app typecheck"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.3"
+  }
+}
